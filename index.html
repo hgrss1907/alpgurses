@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alp - 3. Sınıf Kapsamlı Değerlendirme Sınavı</title>
+    <style>
+        * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            margin: 0; padding: 15px; min-height: 100vh;
+            display: flex; justify-content: center; align-items: center; color: #333;
+        }
+        .container {
+            background: #ffffff; width: 100%; max-width: 680px;
+            border-radius: 20px; padding: 24px;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+        }
+        .header {
+            display: flex; justify-content: space-between; align-items: center;
+            border-bottom: 2px solid #f0f2f5; padding-bottom: 12px; margin-bottom: 18px;
+        }
+        .badge {
+            background: #e8f0fe; color: #1a73e8; padding: 6px 12px;
+            border-radius: 20px; font-weight: bold; font-size: 0.9rem;
+        }
+        .progress-bar {
+            width: 100%; height: 10px; background: #e0e0e0;
+            border-radius: 10px; overflow: hidden; margin-bottom: 20px;
+        }
+        .progress-fill {
+            height: 100%; background: #34a853; width: 0%; transition: width 0.4s ease;
+        }
+        .topic-tag {
+            font-size: 0.85rem; color: #666; margin-bottom: 6px; font-weight: 600;
+        }
+        .question-text {
+            font-size: 1.15rem; font-weight: 600; line-height: 1.5;
+            margin-bottom: 20px; color: #1f2937; white-space: pre-line;
+        }
+        .options { display: flex; flex-direction: column; gap: 12px; }
+        .option-btn {
+            background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 12px;
+            padding: 14px 18px; text-align: left; font-size: 1.05rem;
+            cursor: pointer; transition: all 0.2s; display: flex; align-items: center; gap: 12px;
+        }
+        .option-btn:hover:not(:disabled) { border-color: #3b82f6; background: #eff6ff; }
+        .option-btn.correct { background: #dcfce7; border-color: #22c55e; color: #14532d; font-weight: bold; }
+        .option-btn.wrong { background: #fee2e2; border-color: #ef4444; color: #7f1d1d; }
+        .option-letter {
+            background: #e2e8f0; width: 32px; height: 32px; border-radius: 50%;
+            display: flex; justify-content: center; align-items: center; font-weight: bold; flex-shrink: 0;
+        }
+        .hint-box {
+            margin-top: 18px; padding: 15px; border-radius: 12px;
+            background: #fef9c3; border-left: 5px solid #eab308;
+            color: #854d0e; font-size: 0.98rem; line-height: 1.4; display: none;
+        }
+        .success-box {
+            margin-top: 18px; padding: 15px; border-radius: 12px;
+            background: #dcfce7; border-left: 5px solid #22c55e;
+            color: #14532d; font-size: 1rem; font-weight: bold; display: none;
+        }
+        .next-btn {
+            margin-top: 20px; width: 100%; padding: 14px; background: #2563eb;
+            color: white; border: none; border-radius: 12px; font-size: 1.1rem;
+            font-weight: bold; cursor: pointer; display: none;
+        }
+        .next-btn:hover { background: #1d4ed8; }
+        .result-screen { text-align: center; display: none; }
+        .score-circle {
+            width: 120px; height: 120px; border-radius: 50%; background: #dcfce7;
+            color: #15803d; display: flex; flex-direction: column;
+            justify-content: center; align-items: center; margin: 20px auto;
+            font-size: 1.8rem; font-weight: bold; border: 4px solid #22c55e;
+        }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; font-size: 0.95rem; }
+        th, td { border: 1px solid #e2e8f0; padding: 10px; text-align: center; }
+        th { background: #f1f5f9; }
+    </style>
+</head>
+<body>
+
+<div class="container" id="quiz-container">
+    <div class="header">
+        <span class="badge" id="subject-badge">TÜRKÇE</span>
+        <span style="font-weight:bold; color:#475569;" id="counter">Soru 1 / 45</span>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" id="progress"></div></div>
+    <div class="topic-tag" id="topic-tag">Konu: Metinde Konu ve Ana Fikir</div>
+    <div class="question-text" id="question-text"></div>
+    <div class="options" id="options-container"></div>
+    <div class="hint-box" id="hint-box"></div>
+    <div class="success-box" id="success-box">🎉 Harika iş çıkardın Alp! Doğru cevap!</div>
+    <button class="next-btn" id="next-btn" onclick="nextQuestion()">Sonraki Soruya Geç ➔</button>
+</div>
+
+<div class="container result-screen" id="result-screen">
+    <h2>🏆 Tebrikler Alp! Sınavı Tamamladın!</h2>
+    <p>45 soruluk kapsamlı değerlendirme sınavı sonucun aşağıda:</p>
+    <div class="score-circle">
+        <span id="first-try-score">0</span>
+        <span style="font-size:0.8rem; font-weight:normal;">İlk Seferde Doğru</span>
+    </div>
+    <table>
+        <thead>
+            <tr>
+                <th>Ders</th>
+                <th>Toplam</th>
+                <th>İlk Seferde</th>
+                <th>İpucu ile</th>
+            </tr>
+        </thead>
+        <tbody id="result-table-body"></tbody>
+    </table>
+    <button class="next-btn" style="display:block; margin-top:25px;" onclick="location.reload()">Sınavı Tekrar Çöz 🔄</button>
+</div>
+
+<script>
+const questions = [
+    // TÜRKÇE (1-11)
+    {
+        subject: "TÜRKÇE", topic: "Metinde Konu ve Ana Fikir",
+        q: "\"Spor yapmak vücudumuzu güçlendirir ve hastalıklara karşı korur. Aynı zamanda düzenli antrenman yapan çocuklar takım ruhunu öğrenir, arkadaşlarıyla daha iyi anlaşır. Bu yüzden her çocuğun sevdiği bir spor dalıyla ilgilenmesi çok önemlidir.\"\n\nBu metnin ana fikri aşağıdakilerden hangisidir?",
+        options: ["Futbol en eğlenceli takım sporudur.", "Çocukların düzenli spor yapması hem bedenleri hem de arkadaşlık ilişkileri için çok faydalıdır.", "Sadece hasta olmamak için spor yapmalıyız."],
+        correct: 1,
+        hint: "Metnin tamamında bize verilmek istenen asıl mesajı düşün Alp. Sporun hem vücudumuza hem de arkadaşlıklarımıza olan iki büyük faydasını birleştiren şık hangisi?"
+    },
+    {
+        subject: "TÜRKÇE", topic: "Başlık",
+        q: "\"Kayaçlar rüzgar, yağmur ve sıcaklık farkları yüzünden zamanla parçalanır. Önce büyük taşlara, sonra çakıllara ve en sonunda kum tanelerine dönüşür.\"\n\nBu metne en uygun başlık hangisidir?",
+        options: ["Kayaçların Değişimi", "Yağmurlu Havalar", "Deniz Kenarındaki Kumlar"],
+        correct: 0,
+        hint: "Başlık, metnin tamamında anlatılan olayı özetlemelidir. Bu parçada kayaçların başına neler geldiği anlatılıyor?"
+    },
+    {
+        subject: "TÜRKÇE", topic: "Şiirde Ana Duygu",
+        q: "\"Sabah güneş doğunca,\nKuşlar neşeyle öter.\nÇiçekler açar kırlarda,\nİçime bir sevinç doluverir.\"\n\nBu dörtlüğün ana duygusu nedir?",
+        options: ["Özlem", "Doğa sevgisi ve neşe", "Korku"],
+        correct: 1,
+        hint: "Şiirdeki 'neşeyle öter' ve 'sevinç doluverir' ifadelerine dikkat et Alp. Şair kendini nasıl hissediyor?"
+    },
+    {
+        subject: "TÜRKÇE", topic: "Çağrıştıran Sözcükler",
+        q: "Aşağıdaki sözcüklerden hangisi diğerlerinden farklı bir kavramı çağrıştırır?",
+        options: ["Kaleci", "Stadyum", "Mikroskop"],
+        correct: 2,
+        hint: "İki tanesi senin de çok sevdiğin futbol sporuyla ilgili kelimeler. Peki ya üçüncüsü hangi alanla ilgili?"
+    },
+    {
+        subject: "TÜRKÇE", topic: "Zıt Anlamlı Kelimeler",
+        q: "Aşağıdaki cümlelerin hangisinde birbirinin ZIT anlamlısı olan kelimeler bir arada kullanılmıştır?",
+        options: ["Yaşlı dedem ihtiyar komşumuzla sohbet etti.", "Soğuk kış günlerinden sonra sıcak yaz günleri geldi.", "Cevap veremediği yanıtı defterine yazdı."],
+        correct: 1,
+        hint: "Zıt anlamlı kelimeler anlamca birbirinin tam tersidir. 'Yaşlı-ihtiyar' ve 'cevap-yanıt' aynı anlama gelir. Peki tam tersi olan ikili hangisi?"
+    },
+    {
+        subject: "TÜRKÇE", topic: "Eş Anlamlı Kelimeler",
+        q: "\"Öğretmenimiz bu yılki hedeflerimizi defterimize yazmamızı istedi.\"\nCümlesindeki altı çizili 'yıl' ve 'hedef' kelimelerinin eş anlamlıları sırasıyla hangileridir?",
+        options: ["Sene - Amaç", "Ay - Görev", "Mevsim - Dilek"],
+        correct: 0,
+        hint: "'Yeni yıl' yerine 'yeni ......' deriz. Bir şeyi başarmak için koyduğumuz hedefe ise '......' deriz."
+    },
+    {
+        subject: "TÜRKÇE", topic: "Noktalama İşaretleri",
+        q: "\"Eyvah ( ) Maçın başlamasına beş dakika kalmış ( ) Kramponlarını aldın mı ( )\"\nParantez içlerine sırasıyla hangi noktalama işaretleri gelmelidir?",
+        options: ["(.) - (.) - (?)", "(!) - (.) - (?)", "(,) - (!) - (.)"],
+        correct: 1,
+        hint: "'Eyvah' kelimesi bir telaş ve heyecan bildirir, sonuna hangi işaret konur? En sonda ise bir soru soruluyor!"
+    },
+    {
+        subject: "TÜRKÇE", topic: "Noktalama İşaretleri (Tırnak İşareti)",
+        q: "Aşağıdaki cümlelerin hangisinde tırnak işareti (\" \") DOĞRU kullanılmıştır?",
+        options: ["Antrenörümüz \"Sahaya çıkarken birbirinize destek olun.\" dedi.", "Bugün \"okuldan\" eve erken geldim.", "\"Yarın\" hava çok güneşli olacakmış."],
+        correct: 0,
+        hint: "Tırnak işareti, başkasının ağzından çıkan sözleri olduğu gibi aktarmak için cümlenin başına ve sonuna konur."
+    },
+    {
+        subject: "TÜRKÇE", topic: "Kısaltmalara Gelen Eklerin Ayrımı",
+        q: "Aşağıdaki cümlelerin hangisinde kısaltmaya gelen ekin yazımında YANLIŞLIK yapılmıştır?",
+        options: ["TDK'nin yeni sözlüğünü inceledik.", "TRT'de güzel bir belgesel izledim.", "THY'na yeni uçaklar alındı."],
+        correct: 2,
+        hint: "Büyük harfli kısaltmalara gelen ekler kısaltmanın okunuşuna göre gelir: 'Te-He-Ye' diye okuruz. Sonuna '-na' mı gelir yoksa '-ye' mi?"
+    },
+    {
+        subject: "TÜRKÇE", topic: "Anlamlı ve Kurallı Cümle",
+        q: "\"korumak - için - akvaryumun - suyunu - temiz - filtre - kullanırız\"\nKelimeleriyle anlamlı ve kurallı bir cümle oluşturulduğunda en sonda hangi kelime yer alır?",
+        options: ["filtre", "kullanırız", "temiz"],
+        correct: 1,
+        hint: "Kurallı cümlelerde işi, hareketi bildiren kelime (yüklem) her zaman cümlenin en sonunda yer alır."
+    },
+    {
+        subject: "TÜRKÇE", topic: "Olayların Oluş Sırası",
+        q: "(I) Dişlerimizi fırçalayıp kıyafetlerimizi giydik.\n(II) Sabah alarmın çalmasıyla uyandık.\n(III) Okul servisine binip sınıfımıza ulaştık.\n(IV) Güzelce kahvaltımızı yaptık.\n\nOlayların doğru oluş sırası hangisidir?",
+        options: ["II - IV - I - III", "II - I - IV - III", "IV - II - I - III"],
+        correct: 0,
+        hint: "Sabah ilk önce uyanırız (II), ardından kahvaltımızı yaparız (IV), sonra dişlerimizi fırçalarız. Devamını sırala bakalım!"
+    },
+
+    // MATEMATİK (12-22)
+    {
+        subject: "MATEMATİK", topic: "Basamak Adı ve Değeri",
+        q: "748 sayısındaki '4' rakamının basamak adı ve basamak değeri aşağıdakilerden hangisidir?",
+        options: ["Yüzler basamağı - 400", "Onlar basamağı - 40", "Birler basamağı - 4"],
+        correct: 1,
+        hint: "Sağdan sola doğru basamakları sayalım: 8 birler basamağı, 4 ise ...... basamağıdır. 4 tane onluk kaç eder?"
+    },
+    {
+        subject: "MATEMATİK", topic: "Basamak Değeri",
+        q: "Yüzler basamağında 6, birler basamağında 9 ve onlar basamağında 0 bulunan üç basamaklı doğal sayı kaçtır?",
+        options: ["690", "906", "609"],
+        correct: 2,
+        hint: "Basamakları sırayla yan yana yazalım: Yüzler(6) - Onlar(0) - Birler(9). Hangi sayı oluştu?"
+    },
+    {
+        subject: "MATEMATİK", topic: "Sayıları Sıralama",
+        q: "685, 658, 856, 586 sayılarının BÜYÜKTEN KÜÇÜĞE doğru sıralanışı hangisidir?",
+        options: ["856 > 685 > 658 > 586", "856 > 658 > 685 > 586", "586 < 658 < 685 < 856"],
+        correct: 0,
+        hint: "Önce yüzler basamağı en büyük olan 856'yı başa al. Sonra yüzler basamağı 6 olan iki sayıdan (685 ve 658) hangisi daha büyük?"
+    },
+    {
+        subject: "MATEMATİK", topic: "Tek ve Çift Sayılar",
+        q: "Aşağıdaki sayılardan hangisi ÇİFT sayıdır?",
+        options: ["347", "590", "813"],
+        correct: 1,
+        hint: "Bir sayının tek mi çift mi olduğunu anlamak için sadece en sağdaki (birler) basamağına bakarız. 0, 2, 4, 6, 8 ile bitenler çifttir."
+    },
+    {
+        subject: "MATEMATİK", topic: "Onluğa Yuvarlama",
+        q: "En yakın onluğu 460 olan EN BÜYÜK doğal sayı kaçtır?",
+        options: ["464", "465", "459"],
+        correct: 0,
+        hint: "465 sayısı bir üst onluğa (470'e) yuvarlanır! 460'a geri yuvarlanabilen en büyük sayıyı bulmalısın."
+    },
+    {
+        subject: "MATEMATİK", topic: "Ritmik Sayma",
+        q: "24 - 32 - 40 - [ ? ] - 56 - 64\nYukarıdaki ileriye doğru ritmik saymada '?' yerine hangi sayı gelmelidir?",
+        options: ["46", "48", "50"],
+        correct: 1,
+        hint: "24'ten 32'ye kaçar kaçar artmış? 32 - 24 = 8. Öyleyse 40'ın üzerine 8 eklemelisin!"
+    },
+    {
+        subject: "MATEMATİK", topic: "Örüntü",
+        q: "15 - 20 - 18 - 23 - 21 - 26 - [ ? ]\nSayı örüntüsünün kuralına göre '?' yerine hangi sayı gelmelidir?",
+        options: ["24", "29", "31"],
+        correct: 0,
+        hint: "Örüntünün kuralını bulalım: 15'ten 20'ye (+5 artmış), 20'den 18'e (-2 azalmış). Şimdi sıra 26'dan 2 azaltmakta!"
+    },
+    {
+        subject: "MATEMATİK", topic: "Kesirler (Pay, Payda)",
+        q: "Bir bütün pizza 8 eş dilime ayrılmış ve Alp bu dilimlerden 3 tanesini yemiştir. Alp'in yediği miktarı gösteren kesir ve okunuşu hangisidir?",
+        options: ["8/3 (Sekizde üç)", "3/8 (Sekizde üç)", "3/8 (Üçte sekiz)"],
+        correct: 1,
+        hint: "Bütünün kaç parçaya bölündüğü (8) aşağıya (paydaya), yenilen parça sayısı (3) yukarıya (paya) yazılır ve aşağıdan yukarıya okunur."
+    },
+    {
+        subject: "MATEMATİK", topic: "Kesirler (Pay ve Payda)",
+        q: "Paydası 9, payı 4 olan kesir aşağıdakilerden hangisidir?",
+        options: ["9/4", "4/9", "4/5"],
+        correct: 1,
+        hint: "Kesir çizgisinin üstündeki sayı PAY, altındaki sayı PAYDA'dır. Buna göre 4 üstte, 9 altta olmalı."
+    },
+    {
+        subject: "MATEMATİK", topic: "Birim Kesir",
+        q: "Aşağıdaki kesirlerden hangisi bir BİRİM KESİRDİR?",
+        options: ["2/5", "1/7", "4/4"],
+        correct: 1,
+        hint: "Birim kesir, bir bütünün eş parçalarından sadece 1 tanesini gösterir. Yani payı (üstteki sayısı) her zaman 1 olmalıdır."
+    },
+    {
+        subject: "MATEMATİK", topic: "Kesirlerde Sayı Doğrusu",
+        q: "Sayı doğrusunda 0 ile 1 arası 5 eş parçaya bölünmüştür. 0'dan başlayarak sağa doğru 3. çizgiye gelen nokta hangi kesri gösterir?",
+        options: ["3/5", "1/5", "3/4"],
+        correct: 0,
+        hint: "0 ile 1 arası 5 eş parçaya bölündüğü için paydamız 5'tir. 3 adım sağa gittiğimiz için payımız 3 olur."
+    },
+
+    // FEN BİLİMLERİ (23-30)
+    {
+        subject: "FEN BİLİMLERİ", topic: "Bilimsel Yöntemler",
+        q: "Bir bilim insanı, akvaryumdaki su sıcaklığının canlıların hareketliliğini nasıl etkilediğini merak ediyor. Önce bir tahmin yürütüyor, sonra farklı sıcaklıklarda gözlem ve ölçüm yaparak sonuçları not alıyor.\nBu çalışmada aşağıdakilerden hangisi YOKTUR?",
+        options: ["Gözlem ve deney yapma", "Tahminde bulunma", "Sonuçları kimseye söylemeden gizleme"],
+        correct: 2,
+        hint: "Bilim insanları merak eder, tahmin yürütür, deney ve gözlem yapar ve buldukları sonuçları insanlarla paylaşırlar."
+    },
+    {
+        subject: "FEN BİLİMLERİ", topic: "Bilimsel Yöntemler",
+        q: "Bilimsel bir araştırmaya başlarken yapılan İLK aşama genellikle nedir?",
+        options: ["Merak etmek ve soru sormak", "Sonuç raporu yazmak", "Deneyi bitirmek"],
+        correct: 0,
+        hint: "Bir şeyi araştırmaya başlamadan önce onu fark etmemiz ve 'Acaba bu nasıl oluyor?' diye merak etmemiz gerekir."
+    },
+    {
+        subject: "FEN BİLİMLERİ", topic: "Canlıların Özellikleri",
+        q: "Aşağıdakilerden hangisi TÜM canlıların ortak özelliklerinden biri DEĞİLDİR?",
+        options: ["Beslenme ve büyüme", "Hızlı koşarak yer değiştirme", "Solunum yapma ve çoğalma"],
+        correct: 1,
+        hint: "Bitkiler de canlıdır ama insanlar ve hayvanlar gibi ayaklarıyla koşarak yer değiştiremezler."
+    },
+    {
+        subject: "FEN BİLİMLERİ", topic: "Canlıların Özellikleri",
+        q: "Ayçiçeği bitkisinin gün boyunca yüzünü güneşe doğru çevirmesi canlıların hangi ortak özelliğine örnektir?",
+        options: ["Hareket etme", "Boşaltım yapma", "Solunum yapma"],
+        correct: 0,
+        hint: "Bitkiler yer değiştiremez ama yapraklarını veya çiçeklerini ışığa ya da suya doğru yönlendirerek ...... ederler."
+    },
+    {
+        subject: "FEN BİLİMLERİ", topic: "Canlıların Yaşam Döngüsü",
+        q: "Bir fasulye tohumunun toprağa ekildikten sonra çimlenmesi, büyümesi, çiçek açması, yeniden tohum vermesi ve bir süre sonra kuruması olaylarının tamamına ne ad verilir?",
+        options: ["Yaşam döngüsü", "Beslenme zinciri", "Hava durumu"],
+        correct: 0,
+        hint: "Canlıların dünyaya gelmesi, büyümesi, çoğalması ve yaşamının sona ermesi bir çember gibi tekrar eder. Buna ne denir?"
+    },
+    {
+        subject: "FEN BİLİMLERİ", topic: "Duyu Organları ve Sağlığını Koruma",
+        q: "Duyu organlarımızın sağlığını korumak için aşağıdakilerden hangisini yapmalıyız?",
+        options: ["Televizyonu ve tableti çok yakından izlemeliyiz.", "Çok sıcak veya çok soğuk yiyecekler tüketmemeliyiz.", "Kulağımızı sivri cisimlerle temizlemeliyiz."],
+        correct: 1,
+        hint: "Dilimizin tat alma tomurcuklarına zarar vermemek için yiyecek ve içeceklerin ısısına dikkat etmeliyiz."
+    },
+    {
+        subject: "FEN BİLİMLERİ", topic: "Duyu Organları ve Sağlığını Koruma",
+        q: "Güneşli havalarda güneş gözlüğü takmak ve kitap okurken ışığın sol arkadan gelmesine dikkat etmek hangi duyu organımızın sağlığını korur?",
+        options: ["Kulak", "Göz", "Burun"],
+        correct: 1,
+        hint: "Güneş gözlüğü ve okuma ışığı görme organımızla ilgilidir."
+    },
+    {
+        subject: "FEN BİLİMLERİ", topic: "Kayaçlar",
+        q: "Kayaçların parçalanmasıyla oluşan yapıların BÜYÜKTEN KÜÇÜĞE doğru sıralanışı hangisidir?",
+        options: ["Kayaç > Taş > Çakıl > Kum", "Kum > Çakıl > Taş > Kayaç", "Taş > Kayaç > Kum > Çakıl"],
+        correct: 0,
+        hint: "En büyük kütle en başta, en minik tanecik ise en sonda olmalıdır."
+    },
+
+    // HAYAT BİLGİSİ (31-37)
+    {
+        subject: "HAYAT BİLGİSİ", topic: "Çocuk Hakları",
+        q: "Aşağıdakilerden hangisi Birleşmiş Milletler Çocuk Hakları Sözleşmesi'ne göre her çocuğun sahip olduğu haklardan biri DEĞİLDİR?",
+        options: ["Oyun oynama ve dinlenme hakkı", "Eğitim alma ve sağlık hizmetlerinden yararlanma hakkı", "Ağır işlerde çalışarak para kazanma hakkı"],
+        correct: 2,
+        hint: "Çocukların yeri iş yerleri değil, okullar ve oyun parklarıdır."
+    },
+    {
+        subject: "HAYAT BİLGİSİ", topic: "Çocuk Hakları",
+        q: "Kaç yaşına kadar olan her birey yasalarımıza göre 'çocuk' sayılır ve çocuk haklarından yararlanır?",
+        options: ["12", "15", "18"],
+        correct: 2,
+        hint: "Reşit olma yaşı olan 18 yaşına kadar herkes çocuktur."
+    },
+    {
+        subject: "HAYAT BİLGİSİ", topic: "Güçlü Yönlerim",
+        q: "\"Ben iyi bir savunma oyuncusuyum, arkadaşlarımla yardımlaşmayı severim ve İngilizce kelimeleri çok hızlı öğrenirim.\"\nKendini bu şekilde tanıtan bir öğrenci hangi özelliğinden bahsetmektedir?",
+        options: ["Güçlü yönlerinden", "Geliştirmesi gereken zayıf yönlerinden", "Okul kurallarından"],
+        correct: 0,
+        hint: "İyi yapabildiğimiz, başarılı olduğumuz özelliklerimize bizim ...... yönlerimiz denir."
+    },
+    {
+        subject: "HAYAT BİLGİSİ", topic: "Güçlü ve Geliştirilmesi Gereken Yönler",
+        q: "Resim yaparken çizgileri biraz taşırdığını fark eden bir öğrencinin yapması gereken en doğru davranış nedir?",
+        options: ["Bir daha hiç resim yapmamak", "Düzenli pratik yaparak bu yönünü geliştirmeye çalışmak", "Arkadaşlarının resimlerini eleştirmek"],
+        correct: 1,
+        hint: "Geliştirmemiz gereken yönlerimizi çalışarak ve alıştırma yaparak güçlendirebiliriz."
+    },
+    {
+        subject: "HAYAT BİLGİSİ", topic: "Sağlığımı Koruyorum",
+        q: "Kişisel bakım ve sağlığımızı korumak için aşağıdakilerden hangisi YANLIŞTIR?",
+        options: ["Mevsimine uygun kıyafetler giymek", "Günde en az iki kez dişlerimizi fırçalamak", "Dengeli beslenmek yerine sadece abur cubur yemek"],
+        correct: 2,
+        hint: "Sağlıklı büyümek için sebze, meyve, süt ve et ürünlerinden dengeli tüketmeliyiz."
+    },
+    {
+        subject: "HAYAT BİLGİSİ", topic: "Okuldaki Hak ve Sorumluluklarım",
+        q: "Aşağıdakilerden hangisi okuldaki SORUMLULUKLARIMIZDAN biridir?",
+        options: ["Sınıfımızı ve okulumuzu temiz tutmak", "Okul bahçesinde güvenli bir ortamda oyun oynamak", "Düşüncelerimizi özgürce ifade etmek"],
+        correct: 0,
+        hint: "B ve C şıkları bizim sahip olduğumuz haklardır; A şıkkı ise bizim yapmamız gereken bir görevdir."
+    },
+    {
+        subject: "HAYAT BİLGİSİ", topic: "Okuldaki Hak ve Sorumluluklarım",
+        q: "Teneffüste okul bahçesinde oyun oynamak ve kantinden sağlıklı yiyecekler alabilmek okuldaki neyimizdir?",
+        options: ["Sorumluluğumuz", "Hakkımız", "Ödevimiz"],
+        correct: 1,
+        hint: "Okulun bize sunduğu bu imkanlar bizim temel ...... arasındadır."
+    },
+
+    // İNGİLİZCE (38-45)
+    {
+        subject: "İNGİLİZCE", topic: "Months (Aylar)",
+        q: "September - October - [ ? ] - December\nYukarıdaki sıralamada soru işareti (?) yerine hangi ay gelmelidir?",
+        options: ["August", "November", "January"],
+        correct: 1,
+        hint: "Eylül (September) ve Ekim (October) aylarından sonra Kasım ayı gelir. İngilizcede Kasım hangisiydi?"
+    },
+    {
+        subject: "İNGİLİZCE", topic: "Months (Aylar)",
+        q: "What is the first month of the year? (Yılın ilk ayı hangisidir?)",
+        options: ["January", "May", "March"],
+        correct: 0,
+        hint: "Yılın ilk ayı Ocak ayıdır. İngilizcede Ocak kelimesini bul bakalım!"
+    },
+    {
+        subject: "İNGİLİZCE", topic: "Months (Aylar)",
+        q: "Which month is in summer? (Hangi ay yaz mevsimindedir?)",
+        options: ["February", "July", "November"],
+        correct: 1,
+        hint: "Okulların tatil olduğu Temmuz ayı yaz mevsimindedir. Temmuz'un İngilizcesi hangisi?"
+    },
+    {
+        subject: "İNGİLİZCE", topic: "Parts of a School (Okulun Bölümleri)",
+        q: "\"We read books quietly in the ................ .\" (Kitapları sessizce ................ okuruz.)\nBoşluğa hangi kelime gelmelidir?",
+        options: ["canteen", "library", "garden"],
+        correct: 1,
+        hint: "Kitapların bulunduğu ve sessizce okuma yapılan yer 'kütüphane'dir. İngilizcesi hangisi?"
+    },
+    {
+        subject: "İNGİLİZCE", topic: "Parts of a School (Okulun Bölümleri)",
+        q: "Where do students play football and run during break time? (Öğrenciler teneffüste nerede futbol oynar ve koşar?)",
+        options: ["In the playground / garden", "In the teacher's room", "In the library"],
+        correct: 0,
+        hint: "Futbol oynamak ve koşmak için okul bahçesine / oyun alanına çıkarız."
+    },
+    {
+        subject: "İNGİLİZCE", topic: "Parts of a School (Okulun Bölümleri)",
+        q: "We buy sandwiches and water from the ................ .",
+        options: ["classroom", "canteen", "headmaster's office"],
+        correct: 1,
+        hint: "Yiyecek ve içecek aldığımız okul bölümü 'kantin'dir."
+    },
+    {
+        subject: "İNGİLİZCE", topic: "School Staff (Okul Çalışanları)",
+        q: "Who teaches English or Maths to students in the classroom? (Sınıfta öğrencilere İngilizce veya Matematik öğreten kişi kimdir?)",
+        options: ["Headmaster", "Cleaner", "Teacher"],
+        correct: 2,
+        hint: "Sınıfta bize ders öğreten kişi öğretmenimizdir."
+    },
+    {
+        subject: "İNGİLİZCE", topic: "School Staff (Okul Çalışanları)",
+        q: "Who is the leader / manager of the whole school? (Tüm okulun yöneticisi / müdürü kimdir?)",
+        options: ["Headmaster", "Student", "Librarian"],
+        correct: 0,
+        hint: "Okul müdürü anlamına gelen kelimeyi seçmelisin."
+    }
+];
+
+let currentIdx = 0;
+let firstTryCorrect = 0;
+let attemptMade = false;
+const stats = {};
+
+function initStats() {
+    questions.forEach(q => {
+        if (!stats[q.subject]) stats[q.subject] = { total: 0, first: 0, hint: 0 };
+        stats[q.subject].total++;
+    });
+}
+
+function loadQuestion() {
+    const q = questions[currentIdx];
+    attemptMade = false;
+    document.getElementById("subject-badge").innerText = q.subject;
+    document.getElementById("counter").innerText = `Soru ${currentIdx + 1} / ${questions.length}`;
+    document.getElementById("progress").style.width = `${((currentIdx) / questions.length) * 100}%`;
+    document.getElementById("topic-tag").innerText = `Konu: ${q.topic}`;
+    document.getElementById("question-text").innerText = q.q;
+    document.getElementById("hint-box").style.display = "none";
+    document.getElementById("success-box").style.display = "none";
+    document.getElementById("next-btn").style.display = "none";
+
+    const optContainer = document.getElementById("options-container");
+    optContainer.innerHTML = "";
+    const letters = ["A", "B", "C"];
+
+    q.options.forEach((opt, i) => {
+        const btn = document.createElement("button");
+        btn.className = "option-btn";
+        btn.innerHTML = `<span class="option-letter">${letters[i]}</span><span>${opt}</span>`;
+        btn.onclick = () => checkAnswer(i, btn);
+        optContainer.appendChild(btn);
+    });
+}
+
+function checkAnswer(selectedIndex, btnElement) {
+    const q = questions[currentIdx];
+    const allBtns = document.querySelectorAll(".option-btn");
+
+    if (selectedIndex === q.correct) {
+        btnElement.classList.add("correct");
+        allBtns.forEach(b => b.disabled = true);
+        document.getElementById("hint-box").style.display = "none";
+        document.getElementById("success-box").style.display = "block";
+        document.getElementById("next-btn").style.display = "block";
+
+        if (!attemptMade) {
+            firstTryCorrect++;
+            stats[q.subject].first++;
+        } else {
+            stats[q.subject].hint++;
+        }
+    } else {
+        attemptMade = true;
+        btnElement.classList.add("wrong");
+        btnElement.disabled = true;
+        const hintBox = document.getElementById("hint-box");
+        hintBox.innerHTML = `💡 <strong>İpucu:</strong> ${q.hint}`;
+        hintBox.style.display = "block";
+    }
+}
+
+function nextQuestion() {
+    currentIdx++;
+    if (currentIdx < questions.length) {
+        loadQuestion();
+    } else {
+        showResults();
+    }
+}
+
+function showResults() {
+    document.getElementById("quiz-container").style.display = "none";
+    document.getElementById("result-screen").style.display = "block";
+    document.getElementById("first-try-score").innerText = `${firstTryCorrect} / ${questions.length}`;
+
+    const tbody = document.getElementById("result-table-body");
+    tbody.innerHTML = "";
+    for (const [subj, data] of Object.entries(stats)) {
+        const row = `<tr>
+            <td><strong>${subj}</strong></td>
+            <td>${data.total}</td>
+            <td style="color:#15803d; font-weight:bold;">${data.first}</td>
+            <td style="color:#b45309;">${data.hint}</td>
+        </tr>`;
+        tbody.innerHTML += row;
+    }
+}
+
+initStats();
+loadQuestion();
+</script>
+</body>
+</html>
