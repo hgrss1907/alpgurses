@@ -3,25 +3,25 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Alp - 3. Sınıf Kapsamlı Değerlendirme Sınavı</title>
+    <title>Alp - 3. Sınıf 50 Soruluk Yeni Deneme Sınavı</title>
     <style>
         * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
         body {
-            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
             margin: 0; padding: 15px; min-height: 100vh;
             display: flex; justify-content: center; align-items: center; color: #333;
         }
         .container {
             background: #ffffff; width: 100%; max-width: 680px;
             border-radius: 20px; padding: 24px;
-            box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.3);
         }
         .header {
             display: flex; justify-content: space-between; align-items: center;
             border-bottom: 2px solid #f0f2f5; padding-bottom: 12px; margin-bottom: 18px;
         }
         .badge {
-            background: #e8f0fe; color: #1a73e8; padding: 6px 12px;
+            background: #e8f0fe; color: #1a73e8; padding: 6px 14px;
             border-radius: 20px; font-weight: bold; font-size: 0.9rem;
         }
         .progress-bar {
@@ -29,14 +29,14 @@
             border-radius: 10px; overflow: hidden; margin-bottom: 20px;
         }
         .progress-fill {
-            height: 100%; background: #34a853; width: 0%; transition: width 0.4s ease;
+            height: 100%; background: #10b981; width: 0%; transition: width 0.4s ease;
         }
         .topic-tag {
-            font-size: 0.85rem; color: #666; margin-bottom: 6px; font-weight: 600;
+            font-size: 0.85rem; color: #64748b; margin-bottom: 6px; font-weight: 600;
         }
         .question-text {
             font-size: 1.15rem; font-weight: 600; line-height: 1.5;
-            margin-bottom: 20px; color: #1f2937; white-space: pre-line;
+            margin-bottom: 20px; color: #1e293b; white-space: pre-line;
         }
         .options { display: flex; flex-direction: column; gap: 12px; }
         .option-btn {
@@ -69,10 +69,10 @@
         .next-btn:hover { background: #1d4ed8; }
         .result-screen { text-align: center; display: none; }
         .score-circle {
-            width: 120px; height: 120px; border-radius: 50%; background: #dcfce7;
+            width: 125px; height: 125px; border-radius: 50%; background: #dcfce7;
             color: #15803d; display: flex; flex-direction: column;
             justify-content: center; align-items: center; margin: 20px auto;
-            font-size: 1.8rem; font-weight: bold; border: 4px solid #22c55e;
+            font-size: 1.7rem; font-weight: bold; border: 4px solid #22c55e;
         }
         table { width: 100%; border-collapse: collapse; margin-top: 20px; font-size: 0.95rem; }
         th, td { border: 1px solid #e2e8f0; padding: 10px; text-align: center; }
@@ -84,20 +84,20 @@
 <div class="container" id="quiz-container">
     <div class="header">
         <span class="badge" id="subject-badge">TÜRKÇE</span>
-        <span style="font-weight:bold; color:#475569;" id="counter">Soru 1 / 45</span>
+        <span style="font-weight:bold; color:#475569;" id="counter">Soru 1 / 50</span>
     </div>
     <div class="progress-bar"><div class="progress-fill" id="progress"></div></div>
     <div class="topic-tag" id="topic-tag">Konu: Metinde Konu ve Ana Fikir</div>
     <div class="question-text" id="question-text"></div>
     <div class="options" id="options-container"></div>
     <div class="hint-box" id="hint-box"></div>
-    <div class="success-box" id="success-box">🎉 Harika iş çıkardın Alp! Doğru cevap!</div>
+    <div class="success-box" id="success-box">🎉 Harikasın Alp! Doğru cevabı buldun!</div>
     <button class="next-btn" id="next-btn" onclick="nextQuestion()">Sonraki Soruya Geç ➔</button>
 </div>
 
 <div class="container result-screen" id="result-screen">
-    <h2>🏆 Tebrikler Alp! Sınavı Tamamladın!</h2>
-    <p>45 soruluk kapsamlı değerlendirme sınavı sonucun aşağıda:</p>
+    <h2>🏆 Tebrikler Alp! 50 Soruyu Tamamladın!</h2>
+    <p>3. Sınıf Kapsamlı Değerlendirme Sınavı (Set 2) sonucun:</p>
     <div class="score-circle">
         <span id="first-try-score">0</span>
         <span style="font-size:0.8rem; font-weight:normal;">İlk Seferde Doğru</span>
@@ -118,329 +118,364 @@
 
 <script>
 const questions = [
-    // TÜRKÇE (1-11)
+    // TÜRKÇE (1-12)
     {
         subject: "TÜRKÇE", topic: "Metinde Konu ve Ana Fikir",
-        q: "\"Spor yapmak vücudumuzu güçlendirir ve hastalıklara karşı korur. Aynı zamanda düzenli antrenman yapan çocuklar takım ruhunu öğrenir, arkadaşlarıyla daha iyi anlaşır. Bu yüzden her çocuğun sevdiği bir spor dalıyla ilgilenmesi çok önemlidir.\"\n\nBu metnin ana fikri aşağıdakilerden hangisidir?",
-        options: ["Futbol en eğlenceli takım sporudur.", "Çocukların düzenli spor yapması hem bedenleri hem de arkadaşlık ilişkileri için çok faydalıdır.", "Sadece hasta olmamak için spor yapmalıyız."],
+        q: "\"Kitap okumak kelime hazinemizi geliştirir ve hayal gücümüzü zenginleştirir. Düzenli kitap okuyan çocuklar okuduklarını daha hızlı anlar ve kendilerini çok daha iyi ifade ederler.\"\n\nBu metnin konusu aşağıdakilerden hangisidir?",
+        options: ["Kütüphane kuralları", "Kitap okumanın faydaları", "Masal kitaplarının tarihi"],
         correct: 1,
-        hint: "Metnin tamamında bize verilmek istenen asıl mesajı düşün Alp. Sporun hem vücudumuza hem de arkadaşlıklarımıza olan iki büyük faydasını birleştiren şık hangisi?"
+        hint: "Metnin tamamında 'Ne anlatılıyor?' sorusuna cevap ara Alp. Yazar neyin yararlarından bahsediyor?"
+    },
+    {
+        subject: "TÜRKÇE", topic: "Metinde Konu ve Ana Fikir",
+        q: "\"Arılar çiçeklerden topladıkları özlerle bal yaparlar. Aynı zamanda çiçekten çiçeğe konarak bitkilerin çoğalmasına yardımcı olurlar. Arılar olmasaydı doğadaki pek çok meyve ve sebze yetişemezdi.\"\n\nBu metnin ana fikri nedir?",
+        options: ["Bal en tatlı besindir.", "Arılar doğadaki bitkilerin çoğalması ve besin üretimi için vazgeçilmez canlılardır.", "Sadece yaz aylarında çiçek açar."],
+        correct: 1,
+        hint: "Metnin son cümlesine dikkat et! Arılar olmasaydı ne olurdu? Bize verilmek istenen asıl mesaj bu."
     },
     {
         subject: "TÜRKÇE", topic: "Başlık",
-        q: "\"Kayaçlar rüzgar, yağmur ve sıcaklık farkları yüzünden zamanla parçalanır. Önce büyük taşlara, sonra çakıllara ve en sonunda kum tanelerine dönüşür.\"\n\nBu metne en uygun başlık hangisidir?",
-        options: ["Kayaçların Değişimi", "Yağmurlu Havalar", "Deniz Kenarındaki Kumlar"],
+        q: "\"Güneş enerjisi ve rüzgar enerjisi doğaya hiç zarar vermez. Tükenmeyen bu temiz enerji kaynaklarını kullanmak dünyamızı kirlilikten korur.\"\n\nBu metne en uygun başlık hangisidir?",
+        options: ["Temiz Enerji Kaynakları", "Rüzgarlı Günler", "Kömür Madenleri"],
         correct: 0,
-        hint: "Başlık, metnin tamamında anlatılan olayı özetlemelidir. Bu parçada kayaçların başına neler geldiği anlatılıyor?"
+        hint: "Hem güneş hem de rüzgar enerjisini kapsayan ve doğayı koruduğunu anlatan en genel ifade hangisi?"
     },
     {
         subject: "TÜRKÇE", topic: "Şiirde Ana Duygu",
-        q: "\"Sabah güneş doğunca,\nKuşlar neşeyle öter.\nÇiçekler açar kırlarda,\nİçime bir sevinç doluverir.\"\n\nBu dörtlüğün ana duygusu nedir?",
-        options: ["Özlem", "Doğa sevgisi ve neşe", "Korku"],
+        q: "\"Yıllar geçti aradan,\nBurnumda tüter köyüm.\nDedemin sesini, nenemin elini,\nHer gün yeniden özlerim.\"\n\nBu dörtlüğün ana duygusu aşağıdakilerden hangisidir?",
+        options: ["Korku", "Özlem (Hasret)", "Öfke"],
         correct: 1,
-        hint: "Şiirdeki 'neşeyle öter' ve 'sevinç doluverir' ifadelerine dikkat et Alp. Şair kendini nasıl hissediyor?"
+        hint: "'Burnumda tüter' deyimi ve son dizedeki kelime bize şairin duygusunu doğrudan söylüyor!"
     },
     {
         subject: "TÜRKÇE", topic: "Çağrıştıran Sözcükler",
-        q: "Aşağıdaki sözcüklerden hangisi diğerlerinden farklı bir kavramı çağrıştırır?",
-        options: ["Kaleci", "Stadyum", "Mikroskop"],
+        q: "Aşağıdaki sözcüklerden hangisi 'hastane' kavramını çağrıştırmaz?",
+        options: ["Stetoskop", "Reçete", "Teleskop"],
         correct: 2,
-        hint: "İki tanesi senin de çok sevdiğin futbol sporuyla ilgili kelimeler. Peki ya üçüncüsü hangi alanla ilgili?"
+        hint: "Stetoskop ve reçete doktorlarla ilgilidir. Peki gökyüzündeki yıldızları incelemeye yarayan alet hangisi?"
     },
     {
         subject: "TÜRKÇE", topic: "Zıt Anlamlı Kelimeler",
-        q: "Aşağıdaki cümlelerin hangisinde birbirinin ZIT anlamlısı olan kelimeler bir arada kullanılmıştır?",
-        options: ["Yaşlı dedem ihtiyar komşumuzla sohbet etti.", "Soğuk kış günlerinden sonra sıcak yaz günleri geldi.", "Cevap veremediği yanıtı defterine yazdı."],
+        q: "\"Merdivenlerden hızlı inerken yaşlı komşumuza selam verdi.\"\nCümlesindeki 'hızlı' ve 'yaşlı' kelimelerinin ZIT anlamlıları sırasıyla hangileridir?",
+        options: ["Çabuk - İhtiyar", "Yavaş - Genç", "Süratli - Çocuk"],
         correct: 1,
-        hint: "Zıt anlamlı kelimeler anlamca birbirinin tam tersidir. 'Yaşlı-ihtiyar' ve 'cevap-yanıt' aynı anlama gelir. Peki tam tersi olan ikili hangisi?"
+        hint: "Hızlı kelimesinin tam tersi 'yavaş'tır. Yaşlı kelimesinin tam tersi ise '......'tir."
     },
     {
         subject: "TÜRKÇE", topic: "Eş Anlamlı Kelimeler",
-        q: "\"Öğretmenimiz bu yılki hedeflerimizi defterimize yazmamızı istedi.\"\nCümlesindeki altı çizili 'yıl' ve 'hedef' kelimelerinin eş anlamlıları sırasıyla hangileridir?",
-        options: ["Sene - Amaç", "Ay - Görev", "Mevsim - Dilek"],
-        correct: 0,
-        hint: "'Yeni yıl' yerine 'yeni ......' deriz. Bir şeyi başarmak için koyduğumuz hedefe ise '......' deriz."
+        q: "Aşağıdaki kelime çiftlerinden hangisi EŞ ANLAMLI değildir?",
+        options: ["Görev - Vazife", "Misafir - Konuk", "Uzak - Yakın"],
+        correct: 2,
+        hint: "İki tanesi aynı anlama gelen kelimelerden oluşuyor, biri ise birbirinin tam zıttı!"
     },
     {
         subject: "TÜRKÇE", topic: "Noktalama İşaretleri",
-        q: "\"Eyvah ( ) Maçın başlamasına beş dakika kalmış ( ) Kramponlarını aldın mı ( )\"\nParantez içlerine sırasıyla hangi noktalama işaretleri gelmelidir?",
-        options: ["(.) - (.) - (?)", "(!) - (.) - (?)", "(,) - (!) - (.)"],
-        correct: 1,
-        hint: "'Eyvah' kelimesi bir telaş ve heyecan bildirir, sonuna hangi işaret konur? En sonda ise bir soru soruluyor!"
+        q: "\"Pazardan elma ( ) armut ( ) muz ve çilek aldık ( ) Acaba hepsi poşete sığar mı ( )\"\nParantez içlerine sırasıyla hangi noktalama işaretleri gelmelidir?",
+        options: ["(,) - (,) - (.) - (?)", "(.) - (,) - (!) - (?)", "(,) - (.) - (.) - (!)"],
+        correct: 0,
+        hint: "Eş görevli kelimeleri (meyveleri) ayırmak için virgül, biten cümle sonuna nokta, soru cümlesine ise soru işareti konur."
     },
     {
         subject: "TÜRKÇE", topic: "Noktalama İşaretleri (Tırnak İşareti)",
-        q: "Aşağıdaki cümlelerin hangisinde tırnak işareti (\" \") DOĞRU kullanılmıştır?",
-        options: ["Antrenörümüz \"Sahaya çıkarken birbirinize destek olun.\" dedi.", "Bugün \"okuldan\" eve erken geldim.", "\"Yarın\" hava çok güneşli olacakmış."],
-        correct: 0,
-        hint: "Tırnak işareti, başkasının ağzından çıkan sözleri olduğu gibi aktarmak için cümlenin başına ve sonuna konur."
+        q: "Aşağıdaki cümlelerin hangisinde tırnak işareti (\" \") YANLIŞ kullanılmıştır?",
+        options: ["Öğretmenimiz \"Yarın deneme sınavı olacağız.\" dedi.", "Atatürk \"Yurtta sulh, cihanda sulh.\" demiştir.", "Sabah \"kahvaltıda\" yumurta yedim."],
+        correct: 2,
+        hint: "Sıradan bir kelimenin (kahvaltıda) tırnak içine alınmasına gerek yoktur; alıntı sözler tırnak içine alınır."
     },
     {
         subject: "TÜRKÇE", topic: "Kısaltmalara Gelen Eklerin Ayrımı",
-        q: "Aşağıdaki cümlelerin hangisinde kısaltmaya gelen ekin yazımında YANLIŞLIK yapılmıştır?",
-        options: ["TDK'nin yeni sözlüğünü inceledik.", "TRT'de güzel bir belgesel izledim.", "THY'na yeni uçaklar alındı."],
-        correct: 2,
-        hint: "Büyük harfli kısaltmalara gelen ekler kısaltmanın okunuşuna göre gelir: 'Te-He-Ye' diye okuruz. Sonuna '-na' mı gelir yoksa '-ye' mi?"
+        q: "Aşağıdaki cümlelerin hangisinde kısaltmaya gelen ek DOĞRU yazılmıştır?",
+        options: ["DSİ'nin yeni baraj projesini inceledik.", "DSİ'nun yeni baraj projesini inceledik.", "DSİ'ne gezi düzenledik."],
+        correct: 0,
+        hint: "Son harfi 'İ' (De-Se-İ) diye okunduğu için ince ünlüyle devam eden '-nin' eki gelmelidir."
     },
     {
         subject: "TÜRKÇE", topic: "Anlamlı ve Kurallı Cümle",
-        q: "\"korumak - için - akvaryumun - suyunu - temiz - filtre - kullanırız\"\nKelimeleriyle anlamlı ve kurallı bir cümle oluşturulduğunda en sonda hangi kelime yer alır?",
-        options: ["filtre", "kullanırız", "temiz"],
+        q: "\"ödevlerini - bitirdikten - Alp - sonra - kitap - okudu\"\nKelimeleriyle anlamlı ve kurallı bir cümle kurulduğunda baştan 3. kelime hangisi olur?",
+        options: ["Alp", "bitirdikten", "sonra"],
         correct: 1,
-        hint: "Kurallı cümlelerde işi, hareketi bildiren kelime (yüklem) her zaman cümlenin en sonunda yer alır."
+        hint: "Cümleyi kuralım: 'Alp ödevlerini bitirdikten sonra kitap okudu.' Şimdi baştan 1, 2, 3. kelimeyi say!"
     },
     {
         subject: "TÜRKÇE", topic: "Olayların Oluş Sırası",
-        q: "(I) Dişlerimizi fırçalayıp kıyafetlerimizi giydik.\n(II) Sabah alarmın çalmasıyla uyandık.\n(III) Okul servisine binip sınıfımıza ulaştık.\n(IV) Güzelce kahvaltımızı yaptık.\n\nOlayların doğru oluş sırası hangisidir?",
-        options: ["II - IV - I - III", "II - I - IV - III", "IV - II - I - III"],
+        q: "(I) Fidanın etrafını toprakla kapatıp can suyu verdik.\n(II) Bahçede uygun bir yer seçip çukur kazdık.\n(III) Fidanı dikkatlice çukurun içine yerleştirdik.\n(IV) Fidanımız büyüyüp yemyeşil yapraklar açtı.\n\nOlayların doğru oluş sırası hangisidir?",
+        options: ["II - III - I - IV", "III - II - I - IV", "II - I - III - IV"],
         correct: 0,
-        hint: "Sabah ilk önce uyanırız (II), ardından kahvaltımızı yaparız (IV), sonra dişlerimizi fırçalarız. Devamını sırala bakalım!"
+        hint: "Önce çukur kazılır (II), sonra fidan yerleştirilir (III), ardından can suyu verilir. Devamını kontrol et!"
     },
 
-    // MATEMATİK (12-22)
+    // MATEMATİK (13-24)
     {
         subject: "MATEMATİK", topic: "Basamak Adı ve Değeri",
-        q: "748 sayısındaki '4' rakamının basamak adı ve basamak değeri aşağıdakilerden hangisidir?",
-        options: ["Yüzler basamağı - 400", "Onlar basamağı - 40", "Birler basamağı - 4"],
+        q: "835 sayısındaki '8' rakamının basamak değeri ile '3' rakamının basamak değerinin toplamı kaçtır?",
+        options: ["83", "830", "803"],
         correct: 1,
-        hint: "Sağdan sola doğru basamakları sayalım: 8 birler basamağı, 4 ise ...... basamağıdır. 4 tane onluk kaç eder?"
+        hint: "8 yüzler basamağında olduğu için değeri 800, 3 onlar basamağında olduğu için değeri 30'dur. İkisini topla!"
     },
     {
-        subject: "MATEMATİK", topic: "Basamak Değeri",
-        q: "Yüzler basamağında 6, birler basamağında 9 ve onlar basamağında 0 bulunan üç basamaklı doğal sayı kaçtır?",
-        options: ["690", "906", "609"],
+        subject: "MATEMATİK", topic: "Basamak Adı ve Değeri",
+        q: "Onlar basamağında 7, yüzler basamağında 4 ve birler basamağında 2 olan doğal sayı hangisidir?",
+        options: ["742", "427", "472"],
         correct: 2,
-        hint: "Basamakları sırayla yan yana yazalım: Yüzler(6) - Onlar(0) - Birler(9). Hangi sayı oluştu?"
+        hint: "Basamak adlarına dikkat! Yüzler basamağı 4 ile başlamalı, ortada onlar basamağı (7), sonda birler basamağı (2) olmalı."
     },
     {
         subject: "MATEMATİK", topic: "Sayıları Sıralama",
-        q: "685, 658, 856, 586 sayılarının BÜYÜKTEN KÜÇÜĞE doğru sıralanışı hangisidir?",
-        options: ["856 > 685 > 658 > 586", "856 > 658 > 685 > 586", "586 < 658 < 685 < 856"],
+        q: "419, 491, 914, 194 sayılarının KÜÇÜKTEN BÜYÜĞE doğru sıralanışı hangisidir?",
+        options: ["194 < 419 < 491 < 914", "194 < 491 < 419 < 914", "914 > 491 > 419 > 194"],
         correct: 0,
-        hint: "Önce yüzler basamağı en büyük olan 856'yı başa al. Sonra yüzler basamağı 6 olan iki sayıdan (685 ve 658) hangisi daha büyük?"
+        hint: "En küçük sayıyı (194) en başa yaz. Sonra 419 mu daha küçüktür yoksa 491 mi?"
     },
     {
         subject: "MATEMATİK", topic: "Tek ve Çift Sayılar",
-        q: "Aşağıdaki sayılardan hangisi ÇİFT sayıdır?",
-        options: ["347", "590", "813"],
+        q: "Üç basamaklı EN BÜYÜK tek doğal sayı kaçtır?",
+        options: ["998", "999", "997"],
         correct: 1,
-        hint: "Bir sayının tek mi çift mi olduğunu anlamak için sadece en sağdaki (birler) basamağına bakarız. 0, 2, 4, 6, 8 ile bitenler çifttir."
+        hint: "Üç basamaklı en büyük sayı 999'dur. Birler basamağı 9 olduğu için tek mi çift mi?"
+    },
+    {
+        subject: "MATEMATİK", topic: "Tek ve Çift Sayılar",
+        q: "Aşağıdaki işlemlerden hangisinin sonucu ÇİFT sayıdır?",
+        options: ["14 + 7", "23 + 15", "18 + 11"],
+        correct: 1,
+        hint: "İki tek sayının toplamı her zaman çifttir! Şıklardaki işlemlerin sonuçlarını toplayıp birler basamağına bak."
     },
     {
         subject: "MATEMATİK", topic: "Onluğa Yuvarlama",
-        q: "En yakın onluğu 460 olan EN BÜYÜK doğal sayı kaçtır?",
-        options: ["464", "465", "459"],
-        correct: 0,
-        hint: "465 sayısı bir üst onluğa (470'e) yuvarlanır! 460'a geri yuvarlanabilen en büyük sayıyı bulmalısın."
+        q: "Aşağıdaki sayılardan hangisi en yakın onluğa yuvarlandığında 730 olur?",
+        options: ["724", "727", "736"],
+        correct: 1,
+        hint: "Birler basamağı 5, 6, 7, 8, 9 olan sayılar bir üst onluğa yuvarlanır. 727 kaça yuvarlanır?"
     },
     {
         subject: "MATEMATİK", topic: "Ritmik Sayma",
-        q: "24 - 32 - 40 - [ ? ] - 56 - 64\nYukarıdaki ileriye doğru ritmik saymada '?' yerine hangi sayı gelmelidir?",
-        options: ["46", "48", "50"],
-        correct: 1,
-        hint: "24'ten 32'ye kaçar kaçar artmış? 32 - 24 = 8. Öyleyse 40'ın üzerine 8 eklemelisin!"
+        q: "63 - 56 - 49 - [ ? ] - 35 - 28\nGeriye doğru yapılan ritmik saymada '?' yerine hangi sayı gelmelidir?",
+        options: ["42", "43", "40"],
+        correct: 0,
+        hint: "63'ten 56'ya kaçar kaçar azalmış? 63 - 56 = 7. Öyleyse 49'dan 7 çıkarmalısın!"
     },
     {
         subject: "MATEMATİK", topic: "Örüntü",
-        q: "15 - 20 - 18 - 23 - 21 - 26 - [ ? ]\nSayı örüntüsünün kuralına göre '?' yerine hangi sayı gelmelidir?",
-        options: ["24", "29", "31"],
-        correct: 0,
-        hint: "Örüntünün kuralını bulalım: 15'ten 20'ye (+5 artmış), 20'den 18'e (-2 azalmış). Şimdi sıra 26'dan 2 azaltmakta!"
+        q: "12 - 16 - 15 - 19 - 18 - 22 - [ ? ]\nSayı örüntüsünün kuralına göre '?' yerine hangi sayı gelmelidir?",
+        options: ["26", "21", "20"],
+        correct: 1,
+        hint: "Kurala bakalım: +4 artmış (12->16), -1 azalmış (16->15). Şimdi 22'den 1 azaltmalısın!"
     },
     {
-        subject: "MATEMATİK", topic: "Kesirler (Pay, Payda)",
-        q: "Bir bütün pizza 8 eş dilime ayrılmış ve Alp bu dilimlerden 3 tanesini yemiştir. Alp'in yediği miktarı gösteren kesir ve okunuşu hangisidir?",
-        options: ["8/3 (Sekizde üç)", "3/8 (Sekizde üç)", "3/8 (Üçte sekiz)"],
+        subject: "MATEMATİK", topic: "Kesirler (Pay, Payda, Kesir Gösterimi)",
+        q: "Bir pasta 6 eş dilime bölünmüş ve 5 dilimi yenmiştir. Kalan pastayı gösteren kesir hangisidir?",
+        options: ["5/6", "1/6", "6/1"],
         correct: 1,
-        hint: "Bütünün kaç parçaya bölündüğü (8) aşağıya (paydaya), yenilen parça sayısı (3) yukarıya (paya) yazılır ve aşağıdan yukarıya okunur."
+        hint: "Dikkat! Yenilen dilimleri değil, KALAN dilimi soruyor. 6 dilimden 5'i yenirse geriye kaç dilim kalır?"
     },
     {
         subject: "MATEMATİK", topic: "Kesirler (Pay ve Payda)",
-        q: "Paydası 9, payı 4 olan kesir aşağıdakilerden hangisidir?",
-        options: ["9/4", "4/9", "4/5"],
+        q: "5/12 kesri ile ilgili aşağıdaki ifadelerden hangisi DOĞRUDUR?",
+        options: ["Payı 12, paydası 5'tir.", "Bütün 12 eş parçaya bölünmüş, 5 parçası alınmıştır.", "Okunuşu 'beşte on iki'dir."],
         correct: 1,
-        hint: "Kesir çizgisinin üstündeki sayı PAY, altındaki sayı PAYDA'dır. Buna göre 4 üstte, 9 altta olmalı."
+        hint: "Alttaki sayı (12) bütünün kaç eş parçaya bölündüğünü, üstteki sayı (5) kaç parça alındığını gösterir."
     },
     {
         subject: "MATEMATİK", topic: "Birim Kesir",
-        q: "Aşağıdaki kesirlerden hangisi bir BİRİM KESİRDİR?",
-        options: ["2/5", "1/7", "4/4"],
+        q: "Bir bütün 10 eş parçaya ayrıldığında oluşan her bir eş parçayı ifade eden birim kesir hangisidir?",
+        options: ["10/1", "1/10", "2/10"],
         correct: 1,
-        hint: "Birim kesir, bir bütünün eş parçalarından sadece 1 tanesini gösterir. Yani payı (üstteki sayısı) her zaman 1 olmalıdır."
+        hint: "Birim kesirde pay (üstteki sayı) her zaman 1'dir, payda ise bütünün bölündüğü parça sayısıdır."
     },
     {
         subject: "MATEMATİK", topic: "Kesirlerde Sayı Doğrusu",
-        q: "Sayı doğrusunda 0 ile 1 arası 5 eş parçaya bölünmüştür. 0'dan başlayarak sağa doğru 3. çizgiye gelen nokta hangi kesri gösterir?",
-        options: ["3/5", "1/5", "3/4"],
+        q: "Sayı doğrusunda 0 ile 1 arası 7 eş parçaya bölünmüştür. 0'dan başlayarak 4. çizgiye karşılık gelen kesir hangisidir?",
+        options: ["4/7", "7/4", "3/7"],
         correct: 0,
-        hint: "0 ile 1 arası 5 eş parçaya bölündüğü için paydamız 5'tir. 3 adım sağa gittiğimiz için payımız 3 olur."
+        hint: "Bütün 7 eş parçaya bölündüğü için paydamız 7, 4 adım ilerlediğimiz için payımız 4'tür."
     },
 
-    // FEN BİLİMLERİ (23-30)
+    // FEN BİLİMLERİ (25-33)
     {
         subject: "FEN BİLİMLERİ", topic: "Bilimsel Yöntemler",
-        q: "Bir bilim insanı, akvaryumdaki su sıcaklığının canlıların hareketliliğini nasıl etkilediğini merak ediyor. Önce bir tahmin yürütüyor, sonra farklı sıcaklıklarda gözlem ve ölçüm yaparak sonuçları not alıyor.\nBu çalışmada aşağıdakilerden hangisi YOKTUR?",
-        options: ["Gözlem ve deney yapma", "Tahminde bulunma", "Sonuçları kimseye söylemeden gizleme"],
-        correct: 2,
-        hint: "Bilim insanları merak eder, tahmin yürütür, deney ve gözlem yapar ve buldukları sonuçları insanlarla paylaşırlar."
-    },
-    {
-        subject: "FEN BİLİMLERİ", topic: "Bilimsel Yöntemler",
-        q: "Bilimsel bir araştırmaya başlarken yapılan İLK aşama genellikle nedir?",
-        options: ["Merak etmek ve soru sormak", "Sonuç raporu yazmak", "Deneyi bitirmek"],
+        q: "Bir öğrenci 'Bitkiler karanlıkta mı yoksa aydınlıkta mı daha hızlı büyür?' sorusuna cevap aramak için iki özdeş saksı bitkisinden birini güneş alan pencere önüne, diğerini karanlık dolaba koyuyor.\nBu öğrencinin yaptığı işlem nedir?",
+        options: ["Deney ve gözlem yapma", "Tahminini silme", "Sonuçları gizleme"],
         correct: 0,
-        hint: "Bir şeyi araştırmaya başlamadan önce onu fark etmemiz ve 'Acaba bu nasıl oluyor?' diye merak etmemiz gerekir."
+        hint: "Sorusunun cevabını bulmak için kontrollü bir ortam hazırlayıp bitkileri karşılaştırıyor. Buna ne denir?"
     },
     {
         subject: "FEN BİLİMLERİ", topic: "Canlıların Özellikleri",
-        q: "Aşağıdakilerden hangisi TÜM canlıların ortak özelliklerinden biri DEĞİLDİR?",
-        options: ["Beslenme ve büyüme", "Hızlı koşarak yer değiştirme", "Solunum yapma ve çoğalma"],
+        q: "Canlıların yaşadıkları ortamdaki ses, ışık, sıcaklık gibi etkilere tepki vermesine ne ad verilir?",
+        options: ["Uyarılara tepki verme", "Boşaltım yapma", "Beslenme"],
+        correct: 0,
+        hint: "Sıcak bir cisme dokunduğumuzda elimizi hızla çekmemiz veya yüksek seste irkilmemiz bu özelliğe örnektir."
+    },
+    {
+        subject: "FEN BİLİMLERİ", topic: "Canlıların Özellikleri",
+        q: "Aşağıdakilerden hangisi cansız bir varlıktır?",
+        options: ["Papatya", "Toprak", "Karınca"],
         correct: 1,
-        hint: "Bitkiler de canlıdır ama insanlar ve hayvanlar gibi ayaklarıyla koşarak yer değiştiremezler."
-    },
-    {
-        subject: "FEN BİLİMLERİ", topic: "Canlıların Özellikleri",
-        q: "Ayçiçeği bitkisinin gün boyunca yüzünü güneşe doğru çevirmesi canlıların hangi ortak özelliğine örnektir?",
-        options: ["Hareket etme", "Boşaltım yapma", "Solunum yapma"],
-        correct: 0,
-        hint: "Bitkiler yer değiştiremez ama yapraklarını veya çiçeklerini ışığa ya da suya doğru yönlendirerek ...... ederler."
+        hint: "Beslenmeyen, büyümeyen ve çoğalmayan varlığı seçmelisin."
     },
     {
         subject: "FEN BİLİMLERİ", topic: "Canlıların Yaşam Döngüsü",
-        q: "Bir fasulye tohumunun toprağa ekildikten sonra çimlenmesi, büyümesi, çiçek açması, yeniden tohum vermesi ve bir süre sonra kuruması olaylarının tamamına ne ad verilir?",
-        options: ["Yaşam döngüsü", "Beslenme zinciri", "Hava durumu"],
+        q: "Canlıların yaşam döngüsünün ilk aşaması aşağıdakilerden hangisidir?",
+        options: ["Büyüme ve gelişme", "Doğma (Dünyaya gelme / Çimlenme)", "Çoğalma"],
+        correct: 1,
+        hint: "Her canlı yaşam döngüsüne dünyaya gelerek (veya tohumdan çimlenerek) başlar."
+    },
+    {
+        subject: "FEN BİLİMLERİ", topic: "Canlıların Yaşam Döngüsü",
+        q: "Canlıların kendilerine benzer yeni yavrular meydana getirerek nesillerini devam ettirmesine ne denir?",
+        options: ["Solunum", "Çoğalma (Üreme)", "Hareket"],
+        correct: 1,
+        hint: "Tavuğun civcivlerinin olması veya fasulyenin yeni tohumlar vermesi hangi özelliktir?"
+    },
+    {
+        subject: "FEN BİLİMLERİ", topic: "Duyu Organları ve Sağlığını Koruma",
+        q: "Burun sağlığımızı korumak için aşağıdakilerden hangisini yapmalıyız?",
+        options: ["Ne olduğunu bilmediğimiz kimyasal maddeleri derin derin koklamalıyız.", "Burun kıllarını koparmamalı ve burnumuzu temiz tutmalıyız.", "Burnumuza yabancı cisimler sokmalıyız."],
+        correct: 1,
+        hint: "Burun kılları havadaki tozları süzer; onları koparmamak ve burnu temiz tutmak sağlığımızı korur."
+    },
+    {
+        subject: "FEN BİLİMLERİ", topic: "Duyu Organları ve Sağlığını Koruma",
+        q: "Vücudumuzu dış etkenlerden koruyan, dokunma ve hissetme duyu organımız olan derimizin sağlığı için hangisi doğrudur?",
+        options: ["Düzenli olarak banyo yapmalı ve temiz kıyafetler giymeliyiz.", "Yazın öğle güneşinin altında korumasız kalmalıyız.", "Hiç su içmemeliyiz."],
         correct: 0,
-        hint: "Canlıların dünyaya gelmesi, büyümesi, çoğalması ve yaşamının sona ermesi bir çember gibi tekrar eder. Buna ne denir?"
-    },
-    {
-        subject: "FEN BİLİMLERİ", topic: "Duyu Organları ve Sağlığını Koruma",
-        q: "Duyu organlarımızın sağlığını korumak için aşağıdakilerden hangisini yapmalıyız?",
-        options: ["Televizyonu ve tableti çok yakından izlemeliyiz.", "Çok sıcak veya çok soğuk yiyecekler tüketmemeliyiz.", "Kulağımızı sivri cisimlerle temizlemeliyiz."],
-        correct: 1,
-        hint: "Dilimizin tat alma tomurcuklarına zarar vermemek için yiyecek ve içeceklerin ısısına dikkat etmeliyiz."
-    },
-    {
-        subject: "FEN BİLİMLERİ", topic: "Duyu Organları ve Sağlığını Koruma",
-        q: "Güneşli havalarda güneş gözlüğü takmak ve kitap okurken ışığın sol arkadan gelmesine dikkat etmek hangi duyu organımızın sağlığını korur?",
-        options: ["Kulak", "Göz", "Burun"],
-        correct: 1,
-        hint: "Güneş gözlüğü ve okuma ışığı görme organımızla ilgilidir."
+        hint: "Deri temizliği için düzenli yıkanmak çok önemlidir."
     },
     {
         subject: "FEN BİLİMLERİ", topic: "Kayaçlar",
-        q: "Kayaçların parçalanmasıyla oluşan yapıların BÜYÜKTEN KÜÇÜĞE doğru sıralanışı hangisidir?",
-        options: ["Kayaç > Taş > Çakıl > Kum", "Kum > Çakıl > Taş > Kayaç", "Taş > Kayaç > Kum > Çakıl"],
+        q: "Kayaçların renklerinin, sertliklerinin ve parlaklıklarının birbirinden farklı olmasının temel sebebi nedir?",
+        options: ["Yapılarındaki minerallerin farklı olması", "Hepsinin aynı fabrikada üretilmesi", "Sadece deniz altında bulunmaları"],
         correct: 0,
-        hint: "En büyük kütle en başta, en minik tanecik ise en sonda olmalıdır."
+        hint: "Kayaçları oluşturan doğal yapı taşlarına 'mineral' denir."
+    },
+    {
+        subject: "FEN BİLİMLERİ", topic: "Kayaçlar",
+        q: "Kayaçların küçükten büyüğe doğru sıralanışı aşağıdakilerden hangisidir?",
+        options: ["Kum < Çakıl < Taş < Kayaç", "Kayaç < Taş < Çakıl < Kum", "Çakıl < Kum < Taş < Kayaç"],
+        correct: 0,
+        hint: "Bu kez KÜÇÜKTEN BÜYÜĞE sıralıyoruz! En minik tanecik (kum) en başta olmalı."
     },
 
-    // HAYAT BİLGİSİ (31-37)
+    // HAYAT BİLGİSİ (34-41)
     {
         subject: "HAYAT BİLGİSİ", topic: "Çocuk Hakları",
-        q: "Aşağıdakilerden hangisi Birleşmiş Milletler Çocuk Hakları Sözleşmesi'ne göre her çocuğun sahip olduğu haklardan biri DEĞİLDİR?",
-        options: ["Oyun oynama ve dinlenme hakkı", "Eğitim alma ve sağlık hizmetlerinden yararlanma hakkı", "Ağır işlerde çalışarak para kazanma hakkı"],
-        correct: 2,
-        hint: "Çocukların yeri iş yerleri değil, okullar ve oyun parklarıdır."
+        q: "Aşağıdakilerden hangisi çocuk haklarından biridir?",
+        options: ["Sağlıklı bir çevrede yaşama ve tedavi olma hakkı", "Gece geç saatlere kadar televizyon izleme hakkı", "Okula gitmeyip sürekli oyun oynama hakkı"],
+        correct: 0,
+        hint: "Her çocuğun sağlık hizmetlerinden yararlanma ve temiz bir çevrede büyüme hakkı vardır."
     },
     {
         subject: "HAYAT BİLGİSİ", topic: "Çocuk Hakları",
-        q: "Kaç yaşına kadar olan her birey yasalarımıza göre 'çocuk' sayılır ve çocuk haklarından yararlanır?",
-        options: ["12", "15", "18"],
-        correct: 2,
-        hint: "Reşit olma yaşı olan 18 yaşına kadar herkes çocuktur."
+        q: "Hakları ihlal edilen veya yardıma ihtiyacı olan bir çocuk ülkemizde hangi numarayı arayarak destek alabilir?",
+        options: ["Alo 183 (Sosyal Destek Hattı)", "118 (Bilinmeyen Numaralar)", "186 (Elektrik Arıza)"],
+        correct: 0,
+        hint: "Aile ve Sosyal Hizmetler Bakanlığı'nın çocuklara ve ailelere destek hattı 183'tür."
     },
     {
         subject: "HAYAT BİLGİSİ", topic: "Güçlü Yönlerim",
-        q: "\"Ben iyi bir savunma oyuncusuyum, arkadaşlarımla yardımlaşmayı severim ve İngilizce kelimeleri çok hızlı öğrenirim.\"\nKendini bu şekilde tanıtan bir öğrenci hangi özelliğinden bahsetmektedir?",
-        options: ["Güçlü yönlerinden", "Geliştirmesi gereken zayıf yönlerinden", "Okul kurallarından"],
+        q: "Aşağıdaki öğrencilerden hangisi güçlü bir yönünden bahsetmektedir?",
+        options: ["\"Matematik problemlerini çok hızlı ve doğru çözerim.\"", "\"Sabahları uyanmakta çok zorlanırım.\"", "\"Çantamı toplamayı sık sık unuturum.\""],
         correct: 0,
-        hint: "İyi yapabildiğimiz, başarılı olduğumuz özelliklerimize bizim ...... yönlerimiz denir."
+        hint: "Başarılı olduğumuz ve kolaylıkla yapabildiğimiz özelliklerimiz güçlü yönlerimizdir."
     },
     {
-        subject: "HAYAT BİLGİSİ", topic: "Güçlü ve Geliştirilmesi Gereken Yönler",
-        q: "Resim yaparken çizgileri biraz taşırdığını fark eden bir öğrencinin yapması gereken en doğru davranış nedir?",
-        options: ["Bir daha hiç resim yapmamak", "Düzenli pratik yaparak bu yönünü geliştirmeye çalışmak", "Arkadaşlarının resimlerini eleştirmek"],
+        subject: "HAYAT BİLGİSİ", topic: "Güçlü Yönlerim",
+        q: "İnsanların farklı ilgi alanlarına ve güçlü yönlere sahip olması aşağıdakilerden hangisini sağlar?",
+        options: ["Herkesin aynı işi yapmasını", "Takım çalışmalarında farklı görevlerin başarıyla tamamlanmasını", "Kimsenin birbirine yardım etmemesini"],
         correct: 1,
-        hint: "Geliştirmemiz gereken yönlerimizi çalışarak ve alıştırma yaparak güçlendirebiliriz."
+        hint: "Bir futbol takımında kalecinin, defansın ve forvetin farklı yetenekleri olması takımı güçlü kılar!"
     },
     {
         subject: "HAYAT BİLGİSİ", topic: "Sağlığımı Koruyorum",
-        q: "Kişisel bakım ve sağlığımızı korumak için aşağıdakilerden hangisi YANLIŞTIR?",
-        options: ["Mevsimine uygun kıyafetler giymek", "Günde en az iki kez dişlerimizi fırçalamak", "Dengeli beslenmek yerine sadece abur cubur yemek"],
-        correct: 2,
-        hint: "Sağlıklı büyümek için sebze, meyve, süt ve et ürünlerinden dengeli tüketmeliyiz."
-    },
-    {
-        subject: "HAYAT BİLGİSİ", topic: "Okuldaki Hak ve Sorumluluklarım",
-        q: "Aşağıdakilerden hangisi okuldaki SORUMLULUKLARIMIZDAN biridir?",
-        options: ["Sınıfımızı ve okulumuzu temiz tutmak", "Okul bahçesinde güvenli bir ortamda oyun oynamak", "Düşüncelerimizi özgürce ifade etmek"],
+        q: "Bulaşıcı hastalıklardan korunmak için okulda ve evde en sık yapmamız gereken temizlik alışkanlığı nedir?",
+        options: ["Ellerimizi sık sık su ve sabunla en az 20 saniye yıkamak", "Arkadaşlarımızın suluğundan su içmek", "Sınıfı hiç havalandırmamak"],
         correct: 0,
-        hint: "B ve C şıkları bizim sahip olduğumuz haklardır; A şıkkı ise bizim yapmamız gereken bir görevdir."
+        hint: "Mikroplardan korunmanın en etkili yolu el hijyenidir."
+    },
+    {
+        subject: "HAYAT BİLGİSİ", topic: "Sağlığımı Koruyorum",
+        q: "Büyüme ve gelişmemiz için uyku düzenimiz nasıl olmalıdır?",
+        options: ["Her gün aynı saatte yatıp yaşımıza uygun (8-10 saat) uyumalıyız.", "Sadece hafta sonları uyumalıyız.", "Gece yarısından sonra yatmalıyız."],
+        correct: 0,
+        hint: "Düzenli ve yeterli uyku hem zihnimizi dinlendirir hem de büyümemize yardımcı olur."
     },
     {
         subject: "HAYAT BİLGİSİ", topic: "Okuldaki Hak ve Sorumluluklarım",
-        q: "Teneffüste okul bahçesinde oyun oynamak ve kantinden sağlıklı yiyecekler alabilmek okuldaki neyimizdir?",
-        options: ["Sorumluluğumuz", "Hakkımız", "Ödevimiz"],
+        q: "Ders sırasında söz almak istediğimizde parmak kaldırmak ve öğretmenimizi dikkatle dinlemek neyimizdir?",
+        options: ["Okuldaki sorumluluğumuz", "Teneffüs hakkımız", "Kantin kuralı"],
+        correct: 0,
+        hint: "Sınıf düzenini korumak için uymamız gereken kurallar bizim sorumluluğumuzdur."
+    },
+    {
+        subject: "HAYAT BİLGİSİ", topic: "Okuldaki Hak ve Sorumluluklarım",
+        q: "Aşağıdakilerden hangisi okuldaki HAKLARIMIZDAN biridir?",
+        options: ["Okul eşyalarına zarar vermemek", "Okul kütüphanesinden ve ders araçlarından yararlanmak", "Derslere zamanında girmek"],
         correct: 1,
-        hint: "Okulun bize sunduğu bu imkanlar bizim temel ...... arasındadır."
+        hint: "A ve C şıkları yapmamız gereken görevler (sorumluluklar), B şıkkı ise bize sunulan bir imkandır."
     },
 
-    // İNGİLİZCE (38-45)
+    // İNGİLİZCE (42-50)
     {
         subject: "İNGİLİZCE", topic: "Months (Aylar)",
-        q: "September - October - [ ? ] - December\nYukarıdaki sıralamada soru işareti (?) yerine hangi ay gelmelidir?",
-        options: ["August", "November", "January"],
-        correct: 1,
-        hint: "Eylül (September) ve Ekim (October) aylarından sonra Kasım ayı gelir. İngilizcede Kasım hangisiydi?"
-    },
-    {
-        subject: "İNGİLİZCE", topic: "Months (Aylar)",
-        q: "What is the first month of the year? (Yılın ilk ayı hangisidir?)",
-        options: ["January", "May", "March"],
+        q: "March - April - [ ? ] - June\nSıralamada soru işareti (?) yerine hangi ay gelmelidir?",
+        options: ["May", "July", "August"],
         correct: 0,
-        hint: "Yılın ilk ayı Ocak ayıdır. İngilizcede Ocak kelimesini bul bakalım!"
+        hint: "Mart (March) ve Nisan (April) aylarından sonra Mayıs ayı gelir. İngilizcesi hangisi?"
     },
     {
         subject: "İNGİLİZCE", topic: "Months (Aylar)",
-        q: "Which month is in summer? (Hangi ay yaz mevsimindedir?)",
-        options: ["February", "July", "November"],
+        q: "What is the last month of the year? (Yılın son ayı hangisidir?)",
+        options: ["October", "December", "January"],
         correct: 1,
-        hint: "Okulların tatil olduğu Temmuz ayı yaz mevsimindedir. Temmuz'un İngilizcesi hangisi?"
+        hint: "Yılın 12. ve son ayı Aralık ayıdır. İngilizcede Aralık hangisiydi?"
     },
     {
-        subject: "İNGİLİZCE", topic: "Parts of a School (Okulun Bölümleri)",
-        q: "\"We read books quietly in the ................ .\" (Kitapları sessizce ................ okuruz.)\nBoşluğa hangi kelime gelmelidir?",
-        options: ["canteen", "library", "garden"],
-        correct: 1,
-        hint: "Kitapların bulunduğu ve sessizce okuma yapılan yer 'kütüphane'dir. İngilizcesi hangisi?"
-    },
-    {
-        subject: "İNGİLİZCE", topic: "Parts of a School (Okulun Bölümleri)",
-        q: "Where do students play football and run during break time? (Öğrenciler teneffüste nerede futbol oynar ve koşar?)",
-        options: ["In the playground / garden", "In the teacher's room", "In the library"],
+        subject: "İNGİLİZCE", topic: "Months (Aylar)",
+        q: "When do schools usually open in Türkiye? (Türkiye'de okullar genellikle hangi ayda açılır?)",
+        options: ["September", "June", "February"],
         correct: 0,
-        hint: "Futbol oynamak ve koşmak için okul bahçesine / oyun alanına çıkarız."
+        hint: "Okullar Eylül ayında açılır. Eylül'ün İngilizcesi hangisi?"
     },
     {
         subject: "İNGİLİZCE", topic: "Parts of a School (Okulun Bölümleri)",
-        q: "We buy sandwiches and water from the ................ .",
-        options: ["classroom", "canteen", "headmaster's office"],
-        correct: 1,
-        hint: "Yiyecek ve içecek aldığımız okul bölümü 'kantin'dir."
+        q: "Where do students have lessons with their teacher? (Öğrenciler öğretmenleriyle nerede ders işler?)",
+        options: ["In the classroom", "In the garden", "In the canteen"],
+        correct: 0,
+        hint: "Ders işlediğimiz yer 'sınıf'tır. İngilizcesini seç bakalım!"
+    },
+    {
+        subject: "İNGİLİZCE", topic: "Parts of a School (Okulun Bölümleri)",
+        q: "We do sports and physical education (PE) in the ................ .",
+        options: ["sports hall / gym", "library", "headmaster's office"],
+        correct: 0,
+        hint: "Beden eğitimi ve spor yaptığımız yer 'spor salonu'dur."
+    },
+    {
+        subject: "İNGİLİZCE", topic: "Parts of a School (Okulun Bölümleri)",
+        q: "Where do teachers rest during break time? (Öğretmenler teneffüste nerede dinlenir?)",
+        options: ["In the teachers' room", "In the playground", "In the library"],
+        correct: 0,
+        hint: "Öğretmenler odası anlamına gelen ifadeyi bulmalısın."
     },
     {
         subject: "İNGİLİZCE", topic: "School Staff (Okul Çalışanları)",
-        q: "Who teaches English or Maths to students in the classroom? (Sınıfta öğrencilere İngilizce veya Matematik öğreten kişi kimdir?)",
-        options: ["Headmaster", "Cleaner", "Teacher"],
-        correct: 2,
-        hint: "Sınıfta bize ders öğreten kişi öğretmenimizdir."
+        q: "Who keeps the school and classrooms clean? (Okulu ve sınıfları kim temiz tutar?)",
+        options: ["Cleaner", "Headmaster", "Student"],
+        correct: 0,
+        hint: "'Clean' temiz demektir. Temizlik görevlisi kelimesi de buradan gelir!"
     },
     {
         subject: "İNGİLİZCE", topic: "School Staff (Okul Çalışanları)",
-        q: "Who is the leader / manager of the whole school? (Tüm okulun yöneticisi / müdürü kimdir?)",
-        options: ["Headmaster", "Student", "Librarian"],
+        q: "Who helps students find books in the library? (Kütüphanede öğrencilerin kitap bulmasına kim yardım eder?)",
+        options: ["Librarian", "Driver", "Cook"],
         correct: 0,
-        hint: "Okul müdürü anlamına gelen kelimeyi seçmelisin."
+        hint: "'Library' (kütüphane) kelimesinden türeyen 'kütüphane görevlisi' kelimesini seç!"
+    },
+    {
+        subject: "İNGİLİZCE", topic: "School Staff (Okul Çalışanları)",
+        q: "Who learns new things and studies at school? (Okulda yeni şeyler öğrenen ve ders çalışan kişi kimdir?)",
+        options: ["Student / Pupil", "Headmaster", "Cleaner"],
+        correct: 0,
+        hint: "Sen de okulda bir 'öğrenci'sin! İngilizcede öğrenci ne demek?"
     }
 ];
 
